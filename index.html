@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang = 'en'>
+  <head>
+    <meta charset = 'utf-8'>
+    <meta name ='viewport' content='width=device-width, initial-scale=1'>
+    <title>Predicting League of Legends Wins with Information at 15 Minutes</title>
+    <style>
+      body { margin: 0; background: #f6f8fb; color: #172438;
+            font: 17px/1.65 system-ui, sans-serif; }
+      main { max-width: 850px; margin: auto; padding: 2rem 1rem 4rem; }
+      h1, h2 { line-height: 1.2; }
+      section { margin-top: 2.5rem; }
+      iframe { width: 100%; height: 485px; border: 0; background: white; }
+    </style>
+  </head>
+  <body>
+<main>
+  <h1>Predicting League of Legends Wins with Information at 15 Minutes</h1>
+  <p>Cooper Torres · DSC80</p>
+  <p><a href="https://dsc80.com/proj04/">Full DSC80 Project Directions</a></p>
+  <h2>Introduction</h2>
+  <p>While thinking about my LOL experience and how I like to play slow games, 
+    I wondered if I ought to be more aggressive and prioritize the towers more.
+    I started with the question: does the blue team win more often when it takes first tower? 
+    Then I tried another question, do I have enough information at 15 minutes into the game from 
+    the scoreboard to guess who wins? If I knew who would win, I could quit a game early without 
+    feeling too bad.</p>
+
+  <section>
+    <h2>Data Cleaning and Exploratory Data Analysis</h2>
+    <p>I used 12,519 professional matches from Oracle’s Elixir’s 2022
+       data. I kept one row per game that being the the blue team’s summary. I converted
+       game length to minutes and kept missing first-tower entries blank.
+       I excluded those entries when comparing first-tower outcomes.</p>
+    <p>The first plot shows how long matches lasted. The second compares
+       Blue’s minute-15 gold lead in games it won and games it lost.</p>
+    <iframe src="assets/duration.html" title="Match duration" loading="lazy"></iframe>
+    <iframe src="assets/gold-by-result.html" title="Gold lead by match result" loading="lazy"></iframe>
+  </section>
+
+  <section>
+    <h2>Assessment of Missingness</h2>
+    <p>The minute-15 gold difference was missing in 1,888 matches (15.1%). 
+      Missingness was associated with the recording completeness flag 
+      (TVD = 1.000, p ≈ 0.00033). For match result, my TVD was 0.0132 
+      and p = 0.2909, so I found insufficient evidence of an association 
+      at the 5% level.</p>
+    <iframe src="assets/missingness.html" title="Missingness permutation test" loading="lazy"></iframe>
+  </section>
+
+  <section>
+    <h2>Hypothesis Testing</h2>
+    <p>The null hypothesis was that Blue’s win probability was the same in
+       both groups. The alternative was that Blue wins more often when it
+       takes first tower. I subtracted the win rate without first tower from
+       the win rate with it, then shuffled the first-tower labels.</p>
+    <p>The observed difference was 36.6 percentage points, with a one-sided
+       p-value of 0.00033. I rejected the null at the 5% level. Taking the
+       first tower was associated with winning, and team strength could
+       influence both outcomes.</p>
+    <iframe src="assets/first-tower.html" title="Win rates by first tower" loading="lazy"></iframe>
+    <iframe src="assets/permutation.html" title="First-tower permutation test" loading="lazy"></iframe>
+  </section>
+
+  <section>
+    <h2>Framing a Prediction Problem</h2>
+    <p>I treated this as binary classification because the target was Blue’s
+       eventual win or loss. </p>
+    <h2>Baseline Model</h2>
+    <p>>My logistic regression baseline used gold and
+       experience differences at 15 minutes. I used balanced accuracy so
+       the model’s ability to identify wins and losses counted equally.</p>
+    <h2>Final Model</h2>
+    <p>For the random forest, I added the minute-15 kill differential and
+       the change in gold lead from minute 10 to minute 15. Those features
+       tell me who is ahead in kills and whether Blue is gaining ground.
+       I used five-fold cross-validation on training matches to select a
+       maximum depth of 4 and a minimum leaf size of 10.
+       On the same held-out matches, the baseline scored 76.08%
+       and the random forest scored 76.07% which was almost the same
+      in balanced accuracy. The random forest actually scored 0.01 percent points
+      lower than the baseline.</p>
+  </section>
+
+  <section>
+    <h2>Fairness Analysis</h2>
+    <p>The null hypothesis was that the model has equal accuracy in the LCK
+       and LEC. The alternative was that accuracy differs. I measured the
+       absolute accuracy gap and shuffled the league labels on held-out
+       matches. Accuracy was 75.7% (103 matches) in the LCK and 66.7%
+       in the LEC. With p = 0.332, I failed to reject the null at the 
+      5% level. My observed accuracy gap was 9.06 percentage points.</p>
+  </section>
+</main>
+</body>
+</html>
