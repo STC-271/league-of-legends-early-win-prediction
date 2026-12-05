@@ -31,6 +31,77 @@
        data. I kept one row per game that being the the blue team’s summary. I converted
        game length to minutes and kept missing first-tower entries blank.
        I excluded those entries when comparing first-tower outcomes.</p>
+    <table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>league</th>
+      <th>result</th>
+      <th>firsttower</th>
+      <th>golddiffat15</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>LCKC</td>
+      <td>0</td>
+      <td>1.0</td>
+      <td>107.0</td>
+    </tr>
+    <tr>
+      <td>LCKC</td>
+      <td>0</td>
+      <td>0.0</td>
+      <td>-1763.0</td>
+    </tr>
+    <tr>
+      <td>LPL</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+    <tr>
+      <td>LCKC</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>1191.0</td>
+    </tr>
+    <tr>
+      <td>LPL</td>
+      <td>1</td>
+      <td>1.0</td>
+      <td>NaN</td>
+    </tr>
+  </tbody>
+</table>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Matches</th>
+      <th>Blue_win_rate</th>
+    </tr>
+    <tr>
+      <th>tower_group</th>
+      <th></th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>Blue did not take first tower</th>
+      <td>5230</td>
+      <td>32.5%</td>
+    </tr>
+    <tr>
+      <th>Blue took first tower</th>
+      <td>6217</td>
+      <td>69.2%</td>
+    </tr>
+  </tbody>
+</table>
+    <p>The table shows how many matches are in each first-tower group 
+    and how often Blue won. Blue won more often in the group that took
+    the first tower.</p>
     <p>The first plot shows how long matches lasted. The second compares
        Blue’s minute-15 gold lead in games it won and games it lost.</p>
     <iframe src="assets/duration.html" title="Match duration" loading="lazy"></iframe>
@@ -48,6 +119,10 @@
       (TVD = 1.000, p ≈ 0.00033). For match result, my TVD was 0.0132 
       and p = 0.2909, so I found insufficient evidence of an association 
       at the 5% level.</p>
+    <p>The minute - 15 gold difference could be NMAR if unusually large leads
+    make games more likely to end before minute 15, leaving no reading at that
+    specific timeframe. Match-end times and feed outage logs would help 
+    distinguish early endings from recording failures.</p>
     <iframe src="assets/missingness.html" title="Missingness permutation test" loading="lazy"></iframe>
     <p>The shuffled TVDs cluster near zero, while the observed TVD is 1.00. This shows a strong association between 
       missing gold values and the recording completeness flag.</p>
@@ -77,6 +152,9 @@
     <p>My logistic regression baseline used gold and
        experience differences at 15 minutes. I used balanced accuracy so
        the model’s ability to identify wins and losses counted equally.</p>
+    <p>Both features are quantitative and were standardized using the training 
+    data. The model reached 76.08% balanced accuracy on held-out matches, 
+    above the 50% a model that always predicts one class would get.</p>
     <h2>Final Model</h2>
     <p>For the random forest, I added the minute-15 kill differential and
        the change in gold lead from minute 10 to minute 15. Those features
@@ -95,7 +173,7 @@
        and LEC. The alternative was that accuracy differs. I measured the
        absolute accuracy gap and shuffled the league labels on held-out
        matches. Accuracy was 75.7% (103 matches) in the LCK and 66.7%
-       in the LEC. With p = 0.332, I failed to reject the null at the 
+       in the LEC. With p = 0.3332, I failed to reject the null at the 
       5% level. My observed accuracy gap was 9.06 percentage points.</p>
   </section>
 </main>
