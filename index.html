@@ -35,7 +35,11 @@
     <p>The first plot shows how long matches lasted. The second compares
        Blue’s minute-15 gold lead in games it won and games it lost.</p>
     <iframe src="assets/duration.html" title="Match duration" loading="lazy"></iframe>
+    <p>Matches averaged about 32 minutes, so the 15-minute prediction uses 
+      information from about the first half of a typical match.</p>
     <iframe src="assets/gold-by-result.html" title="Gold lead by match result" loading="lazy"></iframe>
+    <p>Positive values mean Blue was ahead in gold at 15 minutes. The boxes let you compare the typical 
+      gold lead and its spread in games Blue won and lost.</p>
   </section>
 
   <section>
@@ -46,6 +50,8 @@
       and p = 0.2909, so I found insufficient evidence of an association 
       at the 5% level.</p>
     <iframe src="assets/missingness.html" title="Missingness permutation test" loading="lazy"></iframe>
+    <p>The shuffled TVDs cluster near zero, while the observed TVD is 1.00. This shows a strong association between 
+      missing gold values and the recording completeness flag.</p>
   </section>
 
   <section>
@@ -59,7 +65,9 @@
        first tower was associated with winning, and team strength could
        influence both outcomes.</p>
     <iframe src="assets/first-tower.html" title="Win rates by first tower" loading="lazy"></iframe>
+    <p>Blue won about 69% of matches when it took the first tower and about 33% otherwise.</p>
     <iframe src="assets/permutation.html" title="First-tower permutation test" loading="lazy"></iframe>
+    <p>The shuffled win-rate differences cluster near zero. None reached the observed gap of 36.6 percentage points.</p>
   </section>
 
   <section>
